@@ -211,9 +211,11 @@ def run(args, verbose=False):
     # Define [progress_dict] to keep track of performance during training for storing and for later plotting in pdf
     progress_dict = evaluate.initiate_progress_dict(args.tasks)
 
-    # Prepare for plotting in visdom
+    # Prepare for plotting in the lightweight live-plot backend.
     visdom = None
     if args.visdom:
+        if verbose:
+            print("\nLive plots will be written to '{}/live'.".format(args.p_dir))
         env_name = "{exp}{tasks}-{scenario}".format(exp=args.experiment, tasks=args.tasks, scenario=args.scenario)
         replay_statement = "{mode}{fb}{con}{gat}{int}{dis}{b}{u}".format(
             mode=args.replay,

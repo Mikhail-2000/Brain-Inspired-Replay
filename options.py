@@ -50,14 +50,17 @@ def add_eval_options(parser, single_task=False, generative=False, compare_code="
     # evaluation parameters
     eval = parser.add_argument_group('Evaluation Parameters')
     eval.add_argument('--pdf', action='store_true', help="generate pdf with plots for individual experiment(s)")
-    eval.add_argument('--visdom', action='store_true', help="use visdom for on-the-fly plots")
+    eval.add_argument(
+        '--visdom', action='store_true',
+        help="write live plots to store/plots/live (kept for backwards compatibility with older visdom flag)"
+    )
     if compare_code=="none" and not single_task:
-        eval.add_argument('--log-per-task', action='store_true', help="set all visdom-logs to [iters]")
+        eval.add_argument('--log-per-task', action='store_true', help="set all live-plot logs to [iters]")
     if compare_code=="none":
         eval.add_argument('--loss-log', type=int, default=500, metavar="N", help="# iters after which to plot loss")
         eval.add_argument('--acc-log', type=int, default=None if single_task else 500, metavar="N",
                           help="# iters after which to plot accuracy")
-    eval.add_argument('--acc-n', type=int, default=1024, help="# samples for evaluating accuracy (visdom-plots)")
+    eval.add_argument('--acc-n', type=int, default=1024, help="# samples for evaluating accuracy (live plots)")
     if compare_code=="none" and generative:
             eval.add_argument('--sample-log', type=int, default=1000, metavar="N",
                               help="# iters after which to plot samples")

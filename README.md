@@ -8,11 +8,13 @@ This is demonstrated with the Split CIFAR-100 protocol, both for task-incrementa
 
 
 ## Installation & requirements
-The current version of the code has been tested with `Python 3.5.2` on several Linux operating systems with the following versions of PyTorch and Torchvision:
-* `pytorch 1.1.0`
-* `torchvision 0.2.2`
+This repository was originally developed against a much older Python / PyTorch stack. It has been updated to work with
+modern Python versions and a current PyTorch release. A good target today is:
+* `Python 3.10+`
+* `pytorch 2.2+`
+* `torchvision 0.17+`
 
-The versions that were used for other Python-packages are listed in `requirements.txt`.
+The dependency ranges are listed in `requirements.txt`.
 
 To use the code, download the repository and change into it:
 ```bash
@@ -21,15 +23,24 @@ cd brain-inspired-replay
 ```
 (If downloading the zip-file, extract the files and change into the extracted folder.)
  
-Assuming  Python and pip are set up, the Python-packages used by this code can be installed using:
+The easiest way to create an isolated environment is:
 ```bash
+./build.sh
+source .venv/bin/activate
+```
+
+If you prefer to create the environment manually:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
-However, you might want to install pytorch and torchvision in a slightly different way to ensure compatability with your version of CUDA (see https://pytorch.org/).
+If you use CUDA, you might want to install PyTorch and Torchvision following the official selector at
+https://pytorch.org/ and then install the remaining packages from `requirements.txt`.
 
 Finally, the code in this repository itself does not need to be installed, but a number of scripts should be made executable:
 ```bash
-chmod +x main_*.py compare_*.py create_figures.sh
+chmod +x main_*.py compare_*.py create_figures.sh build.sh
 ```
 
 
@@ -52,8 +63,8 @@ Information about the different experiments, their progress and the produced out
 Expected run-time on a standard laptop is ~50 minutes, with a GPU it should take ~18 minutes.
 
 
-These two demos can also be run with on-the-fly plots using the flag `--visdom`.
-For this visdom must be activated first, see instructions below.
+These two demos can also be run with live plots using the flag `--visdom`.
+The flag name is kept for backwards compatibility, but no visdom server is required anymore.
 
 
 ## Running comparisons from the paper
@@ -84,16 +95,16 @@ For information on further options: `./main_cl.py -h`.
 PyTorch-implementations for several methods relying on stored data (Experience Replay, iCaRL and A-GEM), as well as for additional metrics (FWT, BWT, forgetting, intransigence), can be found here: <https://github.com/GMvandeVen/continual-learning>.
 
 
-## On-the-fly plots during training
-With this code it is possible to track progress during training with on-the-fly plots. This feature requires `visdom`.
-Before running the experiments, the visdom server should be started from the command line:
-```bash
-python -m visdom.server
-```
-The visdom server is now alive and can be accessed at `http://localhost:8097` in your browser (the plots will appear
-there). The flag `--visdom` should then be added when calling `./main_cl.py` to run the experiments with on-the-fly plots.
+## Live plots during training
+With this code it is possible to track progress during training with on-the-fly plots without any external server.
+Add the flag `--visdom` when calling `./main_cl.py` or `./main_pretrain.py`.
 
-For more information on `visdom` see <https://github.com/facebookresearch/visdom>.
+Plot images and scalar histories will be written under:
+```bash
+store/plots/live/
+```
+
+Each experiment gets its own subdirectory with PNG snapshots and CSV files that are updated during training.
 
 
 ### Citation

@@ -91,7 +91,7 @@ def load_checkpoint(model, model_dir, verbose=True, name=None, add_si_buffers=Fa
                 model.register_buffer('{}_SI_prev_task'.format(n), p_current)
                 model.register_buffer('{}_SI_omega'.format(n), omega)
     # load parameters (i.e., [model] will now have the state of the loaded model)
-    checkpoint = torch.load(path)
+    checkpoint = torch.load(path, map_location="cpu")
     model.load_state_dict(checkpoint['state'])
     # notify that we succesfully loaded the checkpoint
     if verbose:

@@ -1,10 +1,11 @@
 store/datasets/
 store/plots/
 store/results/
-store/models/mM*
-store/models/gM*
+store/models/
 
 .env
+.venv
+.codex
 __pycache__/
 .idea/
 

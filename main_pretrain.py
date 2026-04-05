@@ -124,8 +124,10 @@ def run(args):
     # Define [progress_dicts] to keep track of performance during training for storing and for later plotting in pdf
     progress_dict = evaluate.initiate_progress_dict(n_tasks=1)
 
-    # Prepare for plotting in visdom
+    # Prepare for plotting in the lightweight live-plot backend.
     graph_name = cnn.name
+    if args.visdom:
+        print("\nLive plots will be written to '{}/live'.".format(args.p_dir))
     visdom = None if (not args.visdom) else {'env': args.experiment, 'graph': graph_name}
 
     #-------------------------------------------------------------------------------------------------#
