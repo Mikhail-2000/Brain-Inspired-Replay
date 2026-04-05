@@ -6,6 +6,9 @@ following paper:
 This paper proposes a new, brain-inspired version of generative replay that can scale to continual learning problems with natural images as inputs.
 This is demonstrated with the Split CIFAR-100 protocol, both for task-incremental learning and for class-incremental learning.
 
+Original repository:
+<https://github.com/GMvandeVen/brain-inspired-replay>
+
 
 ## Installation & requirements
 This repository was originally developed against a much older Python / PyTorch stack. It has been updated to work with
